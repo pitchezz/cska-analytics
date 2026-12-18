@@ -1,12 +1,67 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Красно-синяя аналитика</title><style>
 :root{color-scheme:light;--navy:#14294b;--red:#c92539;--bg:#f3f5f9;--line:#dce2ec}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#15243d;font:15px system-ui,sans-serif}header{background:var(--navy);color:white;padding:24px max(16px,calc((100vw - 1440px)/2));border-bottom:5px solid var(--red)}h1{margin:0;font-size:clamp(24px,4vw,36px)}header p{margin:7px 0;color:#d5dfed}main{max-width:1440px;margin:auto;padding:20px 16px}section,.panel{background:white;border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px}h2{font-size:20px;margin:0 0 14px}button,input,select{font:inherit;border:1px solid #c9d2df;border-radius:7px;padding:9px 12px;background:white;color:inherit}button{cursor:pointer;font-weight:600}button.primary{background:var(--navy);color:white;border-color:var(--navy)}button:disabled{opacity:.5;cursor:not-allowed}label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600}form,.filters,.actions,nav{display:flex;flex-wrap:wrap;gap:10px;align-items:end}form input{min-width:200px;max-width:100%}.muted{color:#5a6980;font-size:13px}.error{color:#a21d2e;white-space:pre-wrap}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:16px 0}.stat{border:1px solid var(--line);padding:14px;border-radius:9px}.stat strong{font-size:28px;display:block}.tablewrap{overflow:auto;max-height:70vh;border:1px solid var(--line);border-radius:8px;margin-top:12px}table{border-collapse:separate;border-spacing:0;width:100%;font-variant-numeric:tabular-nums;white-space:nowrap}th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left}th{position:sticky;top:0;background:#e8edf5;z-index:1;cursor:pointer}th button{border:none;background:none;padding:0;text-align:left;font-size:13px}tbody tr:nth-child(even){background:#f8faff}nav button.active{background:var(--navy);color:white}details{margin-top:10px}#columns{display:flex;flex-wrap:wrap;gap:8px 15px;padding:10px 0}#columns label{flex-direction:row;align-items:center;font-weight:400}#columns input{margin:0} [hidden]{display:none!important}a{color:#174c88}footer{padding:8px 0;color:#5a6980;font-size:12px} @media(max-width:600px){main{padding:12px}section{padding:12px}form label,form input{width:100%}.filters label{flex:1;min-width:130px}.filters input,.filters select{width:100%}}
 #importPanel{margin-top:16px;background:#f9fbfe}#importPanel .tablewrap{max-height:58vh}#importPanel .import-detail-table{max-height:280px}#importPanel details{margin:0}#importPanel h3{font-size:15px;margin:12px 0 4px}.import-note{white-space:normal;min-width:220px;max-width:340px}.import-state.ready,.import-state.inserted{color:#17643c}.import-state.error,.import-state.collision,.import-state.date_collision,.import-state.batch_collision,.import-state.server_error{color:#a21d2e}.import-state.duplicate,.import-state.batch_duplicate{color:#6b5c28}.import-actions{margin-top:12px}.import-raw{white-space:pre-wrap;max-width:90vw;overflow:auto;font-size:12px}#importFiles{max-width:100%;width:320px}#importPanel th{cursor:default}
+
+#recordsPanel{padding-top:12px}#recordsPanel .record-controls{margin:14px 0}.record-link{border:1px solid #c9d2df;background:white;color:#14294b;font-weight:700;white-space:nowrap}.record-link:hover,.record-link:focus-visible{background:#e8edf5}.record-summary th,.record-summary td{white-space:normal;min-width:110px}.record-summary th:first-child{min-width:180px}#recLatestBox{border-left:4px solid var(--red);background:#f6f8fc;padding:12px 16px;margin-top:16px;border-radius:6px}#recLatestBox h3,#recDetail h3{font-size:16px;margin:0 0 8px}#recLatest{margin:0;padding-left:20px}#recLatest li{padding:3px 0}#recLatest p{margin:0}#recDetail{margin-top:20px}#recEmpty{padding:12px;background:#f5f7fa;border-radius:7px}#recordsPanel h2{margin-top:4px}#recDetail .tablewrap{max-height:50vh}.record-summary{max-height:55vh}#recordsPanel th{cursor:default}
+#analyticsPanel{padding-top:12px}#analyticsPanel h3{font-size:16px;margin:20px 0 8px}#analyticsPanel .filters{margin:12px 0}#anaCoverage,#queryFeedback{line-height:1.5}#analyticsPanel .tablewrap{max-height:55vh}#analyticsPanel th{cursor:default}#analyticsPanel th button{cursor:pointer}#analyticsPanel select{max-width:290px}.chosen-list{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.chosen-list button{font-size:13px;max-width:100%;white-space:normal}.chosen-list .selected-person{background:#e9eff8;border-color:#bdcadd}.chart-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:white;margin:12px 0}.chart-scroll canvas{display:block;width:100%;min-width:640px;height:auto}.history-bars{display:grid;gap:9px;margin:18px 0}.history-bar{display:grid;grid-template-columns:minmax(65px,95px) 1fr minmax(60px,105px);align-items:center;gap:10px;font-size:13px}.history-track{background:#eef1f6;border-radius:4px;min-height:18px;overflow:hidden;position:relative}.history-fill{display:block;background:#234a80;height:18px;border-radius:3px}.history-value{text-align:right;font-variant-numeric:tabular-nums}.query-label{flex:1;min-width:220px}.query-label input{width:100%}.ana-export{margin-top:16px}.ana-section-row td{background:#e8edf5;font-weight:700}.ana-click{border:0;color:#174c88;background:transparent;padding:0;text-align:left;cursor:pointer;text-decoration:underline}.ana-warning{color:#875015}
 </style></head><body><header><h1>Красно-синяя аналитика</h1><p>Хоккейный ЦСКА · статистика матчей КХЛ</p></header><main><section id="login"><h2>Вход администратора</h2><p class="muted">Закрытая тестовая версия. Данные пока доступны только уполномоченному аккаунту.</p><form id="loginForm"><label>Электронная почта<input id="email" type="email" autocomplete="username" required></label><label>Пароль<input id="password" type="password" autocomplete="current-password" required></label><button class="primary" id="loginBtn" type="submit">Войти</button></form></section><p id="status" role="status" aria-live="polite"></p><section id="dashboard" hidden><div class="actions"><strong id="account"></strong><button id="reload">Обновить данные</button><button id="importToggle" class="primary" disabled>Импорт матчей</button><button id="logout">Выйти</button></div><section id="importPanel" hidden><h2>Импорт матчей из PDF</h2>
 <p class="muted">Выберите протоколы одного этапа КХЛ. Сезон определяется по дате матча, этап задаётся вручную. PDF читаются на вашем устройстве; в базу отправляются только извлечённые данные после подтверждения. Уже сохранённые матчи не изменяются.</p>
 <div class="filters"><label>Этап чемпионата<select id="importStage"><option value="">Выберите этап</option><option value="regular">Регулярный чемпионат</option><option value="playoff">Плей-офф</option></select></label><label>Протоколы PDF<input id="importFiles" type="file" accept=".pdf,application/pdf" multiple></label><button class="primary" id="importAnalyze">Проверить PDF</button><button id="importClear">Очистить</button><button id="importStop" disabled>Остановить</button></div>
 <p class="muted" id="importFileCount"></p><p role="status" aria-live="polite" id="importStatus"></p><p id="importSummary" class="muted"></p>
 <div id="importPreview" hidden><div class="tablewrap"><table><thead><tr><th>Выбор</th><th>Файл</th><th>Дата</th><th>Сезон</th><th>Этап</th><th>№ КХЛ</th><th>Соперник</th><th>Счёт ЦСКА</th><th>Броски ЦСКА</th><th>Броски соперника</th><th>Проверка</th></tr></thead><tbody id="importRows"></tbody></table></div><div class="actions import-actions"><button id="importSave" class="primary" disabled>Сохранить выбранные</button></div></div>
-</section><p class="muted" id="coverage"></p><nav id="tabs"></nav><div class="stats" id="stats"></div><div class="filters"><label>Сезон<select id="season"></select></label><label>Этап<select id="stage"></select></label><label>Соперник<select id="opp"></select></label><label>Площадка<select id="venue"><option value="">Все</option><option value="Дома">Дома</option><option value="В гостях">В гостях</option></select></label><label>Результат<select id="result"><option value="">Все</option><option value="Победа">Победа</option><option value="Поражение">Поражение</option></select></label><label>С даты<input id="from" type="date"></label><label>По дату<input id="to" type="date"></label><label>Поиск<input id="search" type="search" placeholder="Игрок, команда…"></label><label>Показатель<select id="metric"></select></label><label>От<input id="min" type="number" step="any" placeholder="Мин."></label><label>До<input id="max" type="number" step="any" placeholder="Макс."></label><button id="reset">Сбросить</button></div><details><summary>Выбрать столбцы</summary><div id="columns"></div></details><div class="actions"><span id="count" class="muted"></span><button id="export">Скачать CSV для Excel</button></div><div class="tablewrap"><table><thead id="head"></thead><tbody id="body"></tbody></table></div><p class="muted">Нажимай на заголовки столбцов для сортировки. Показатели рассчитываются по загруженной выборке, а не по всем матчам сезона. Пропуски обозначены тире.</p></section><footer>Неофициальный аналитический проект. Источник: загруженные статистические отчёты КХЛ. Тестовая версия 0.3.</footer></main><script>
+</section><p class="muted" id="coverage"></p><nav id="tabs"></nav><div id="recordsPanel" hidden>
+<h2>Рекорды и антирекорды</h2>
+<p class="muted">Минимумы и максимумы среди загруженных протоколов, не официальные рекорды всей истории КХЛ. Нули учитываются, отсутствующие значения исключаются.</p>
+<div class="filters record-controls">
+<label>Уровень статистики<select id="recLevel"></select></label>
+<label>Сезон<select id="recSeason"></select></label><label>Этап<select id="recStage"></select></label><label>Соперник<select id="recOpp"></select></label>
+<label>Площадка<select id="recVenue"><option value="">Все</option><option>Дома</option><option>В гостях</option></select></label><label>Результат<select id="recResult"><option value="">Все</option><option>Победа</option><option>Поражение</option><option>Ничья</option></select></label>
+<label>С даты<input id="recFrom" type="date"></label><label>По дату<input id="recTo" type="date"></label>
+<label id="recPersonWrap" hidden>Игрок / вратарь<input type="search" id="recPerson" placeholder="Фамилия"></label>
+<label id="recPeriodWrap" hidden>Период<select id="recPeriod"><option value="">Все</option><option value="1">1-й</option><option value="2">2-й</option><option value="3">3-й</option><option value="4">ОТ</option></select></label>
+<label>Показатель<select id="recMetric"></select></label><button id="recReset">Сбросить фильтры</button>
+</div><p class="muted" id="recCoverage" aria-live="polite"></p>
+<p class="muted">«Минимум» и «максимум» не всегда означают плохой и хороший результат. Игроки, не выходившие на лёд, и неигравшие вратари исключены; вратари по периодам — только с бросками в створ по их воротам. Проценты сравниваются с точностью до 0,01.</p>
+<div class="actions"><button id="recExport">Скачать рекорды CSV</button><span class="muted">Нажмите на минимум или максимум, чтобы увидеть матчи.</span></div>
+<div class="tablewrap record-summary"><table><thead><tr><th>Показатель</th><th>Известно / строк</th><th>Минимум</th><th>Максимум</th></tr></thead><tbody id="recRows"></tbody></table></div>
+<p id="recEmpty" hidden>Нет значений для выбранных фильтров.</p>
+<div id="recLatestBox" hidden><h3 id="recLatestTitle"></h3><ul id="recLatest"></ul></div>
+<div id="recDetail" hidden><h3 id="recDetailTitle"></h3><p class="muted" id="recDetailNote"></p><div class="tablewrap"><table><thead id="recDetailHead"></thead><tbody id="recDetailBody"></tbody></table></div></div>
+</div><div id="analyticsPanel" hidden>
+<h2 id="anaTitle"></h2>
+<div class="filters" id="anaFilters">
+<label>Сезон<select id="anaSeason"></select></label><label>Этап<select id="anaStage"></select></label>
+<label id="anaOppWrap">Соперник<select id="anaOpp"></select></label><label id="anaVenueWrap">Площадка<select id="anaVenue"><option value="">Все</option><option>Дома</option><option>В гостях</option></select></label>
+<label id="anaResultWrap">Результат<select id="anaResult"><option value="">Все</option><option>Победа</option><option>Поражение</option><option>Ничья</option></select></label>
+<label>С даты<input type="date" id="anaFrom"></label><label>По дату<input type="date" id="anaTo"></label><button id="anaReset">Сбросить фильтры</button>
+</div>
+<p id="anaCoverage" class="muted" aria-live="polite"></p>
+<div id="anaSeries" hidden>
+<p class="muted">Серии считаются по последовательным номерам матчей ЦСКА внутри сезона и этапа. Пропущенный протокол, неизвестный показатель или неучастие игрока прерывают серию. «На конец» — серия в последнем матче выбранного интервала, а не обязательно сегодня.</p>
+<div class="filters"><label>Тип серии<select id="seriesMetric"></select></label><label id="seriesPersonWrap">Игрок / вратарь<select id="seriesPerson"></select></label></div>
+<div id="seriesCards" class="stats"></div><div id="seriesTable"></div><div id="seriesDetail"></div>
+</div>
+<div id="anaCharts" hidden>
+<div class="filters"><label>Объект<select id="chartPerson"></select></label><label>Показатель<select id="chartMetric"></select></label><label>Отображение<select id="chartStyle"><option value="line">Линия</option><option value="bar">Столбцы</option></select></label></div>
+<div id="chartCards" class="stats"></div><p class="muted" id="chartNote"></p><div class="chart-scroll"><canvas id="chartCanvas" width="1080" height="330" role="img" aria-label="Динамика показателя по матчам"></canvas></div><div id="chartTable"></div>
+</div>
+<div id="anaCompare" hidden>
+<p class="muted">Можно сравнить до шести хоккеистов любых амплуа. Общие показатели сопоставляются напрямую; специфические для амплуа вынесены отдельно. «—» означает неприменимость или отсутствие данных, а не ноль.</p>
+<div class="filters"><label>Поиск по имени<input type="search" id="compareSearch" placeholder="Фамилия"></label><label>Хоккеист<select id="comparePick"></select></label><button id="compareAdd">Добавить</button><button id="compareClear">Очистить список</button></div>
+<div id="compareChosen" class="chosen-list"></div><p class="muted" id="compareNotice"></p><div id="compareTable"></div>
+</div>
+<div id="anaHistory" hidden>
+<p class="muted">Сравнение сезонов по фактически загруженным матчам. Средние рассчитаны по известным значениям; проценты — по суммам числителей и знаменателей. Один матч не представляет весь сезон.</p>
+<div class="filters"><label>Объект<select id="historyPerson"></select></label><label>Показатель для графика<select id="historyMetric"></select></label></div><div id="historyGraph" class="history-bars"></div><div id="historyTable"></div>
+</div>
+<div id="anaSearch" hidden>
+<p>Введите статистический вопрос. Локальный поиск понимает ограниченный набор формулировок, работает без внешнего ИИ и не отправляет ваши запросы наружу.</p>
+<form id="queryForm"><label class="query-label">Ваш вопрос<input id="queryText" placeholder="Минимум бросков ЦСКА в сезоне 2026/27" required></label><button class="primary" type="submit">Найти</button></form>
+<div id="queryExamples" class="chosen-list"></div><p id="queryFeedback" aria-live="polite"></p><div id="queryCards" class="stats"></div><div id="queryTable"></div>
+</div>
+<div class="actions ana-export"><button id="anaExport" disabled>Скачать текущую таблицу CSV</button></div>
+</div>
+<div id="normalView"><div class="stats" id="stats"></div><div class="filters"><label>Сезон<select id="season"></select></label><label>Этап<select id="stage"></select></label><label>Соперник<select id="opp"></select></label><label>Площадка<select id="venue"><option value="">Все</option><option value="Дома">Дома</option><option value="В гостях">В гостях</option></select></label><label>Результат<select id="result"><option value="">Все</option><option value="Победа">Победа</option><option value="Поражение">Поражение</option></select></label><label>С даты<input id="from" type="date"></label><label>По дату<input id="to" type="date"></label><label>Поиск<input id="search" type="search" placeholder="Игрок, команда…"></label><label>Показатель<select id="metric"></select></label><label>От<input id="min" type="number" step="any" placeholder="Мин."></label><label>До<input id="max" type="number" step="any" placeholder="Макс."></label><button id="reset">Сбросить</button></div><details><summary>Выбрать столбцы</summary><div id="columns"></div></details><div class="actions"><span id="count" class="muted"></span><button id="export">Скачать CSV для Excel</button></div><div class="tablewrap"><table><thead id="head"></thead><tbody id="body"></tbody></table></div><p class="muted">Нажимай на заголовки столбцов для сортировки. Показатели рассчитываются по загруженной выборке, а не по всем матчам сезона. Пропуски обозначены тире.</p></div></section><footer>Неофициальный аналитический проект. Источник: загруженные статистические отчёты КХЛ. Тестовая версия 0.8.</footer></main><script>
 'use strict';
 const URL_BASE='https://rlfajmwhkooauulujczm.supabase.co';
 const KEY='sb_publishable_U0pv8KvxSaG6x__ZU1KI5Q_DZ7uPlzl';
@@ -19,17 +74,437 @@ const stringFields=new Set(['match_date','season','stage','opponent','venue','re
 function status(s,error=false){$('status').textContent=s;$('status').className=error?'error':'muted'}
 async function req(path,opts={}){const r=await fetch(URL_BASE+path,{...opts,headers:{apikey:KEY,...(token?{Authorization:'Bearer '+token}:{}),...(opts.headers||{})}});const j=await r.json();if(!r.ok)throw new Error(j.msg||j.message||j.error_description||j.error||('HTTP '+r.status));return j}
 async function readAll(table){let rows=[],offset=0;const order={matches:'match_id',team_match_stats:'match_id,team',team_period_stats:'match_id,team,period',player_match_stats:'match_id,team,number',goalie_match_stats:'match_id,team,number',goalie_period_stats:'match_id,team,number,period',goal_events:'match_id,event_number',penalty_events:'match_id,team,event_number'}[table];while(true){const chunk=await req('/rest/v1/'+table+'?select=*&order='+order+'&limit=500&offset='+offset);if(!Array.isArray(chunk))throw Error('Неверный ответ: '+table);rows.push(...chunk);if(chunk.length<500)break;offset+=chunk.length;}return rows}
-async function load(){const g=++generation;dataReady=false;$('importToggle').disabled=true;window.cskaImport?.refresh();$('reload').disabled=true;status('Загрузка данных…');try{const arrays=await Promise.all(tableNames.map(readAll));if(g!==generation)return;db=Object.fromEntries(tableNames.map((t,i)=>[t,arrays[i]]));if(!db.matches.length)throw Error('Нет доступных матчей. Проверьте права доступа.');$('dashboard').hidden=false; $('coverage').textContent='Матчей в базе: '+db.matches.length+' · только загруженные протоколы';initTabs();setupFilters();render();dataReady=true;$('importToggle').disabled=false;window.cskaImport?.refresh();status('Подключение к базе успешно.');return true}catch(e){if(g===generation)status('Не удалось загрузить данные: '+e.message,true);return false}finally{if(g===generation)$('reload').disabled=false}}
+async function load(){const g=++generation;dataReady=false;$('importToggle').disabled=true;window.cskaImport?.refresh();$('reload').disabled=true;status('Загрузка данных…');try{const arrays=await Promise.all(tableNames.map(readAll));if(g!==generation)return;db=Object.fromEntries(tableNames.map((t,i)=>[t,arrays[i]]));if(!db.matches.length)throw Error('Нет доступных матчей. Проверьте права доступа.');$('dashboard').hidden=false; $('coverage').textContent='Матчей в базе: '+db.matches.length+' · только загруженные протоколы';initTabs();setupFilters();anaSetup();render();dataReady=true;$('importToggle').disabled=false;window.cskaImport?.refresh();status('Подключение к базе успешно.');return true}catch(e){if(g===generation)status('Не удалось загрузить данные: '+e.message,true);return false}finally{if(g===generation)$('reload').disabled=false}}
 $('loginForm').addEventListener('submit',async e=>{e.preventDefault();$('loginBtn').disabled=true;status('Проверяем вход…');try{const result=await req('/auth/v1/token?grant_type=password',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:$('email').value,password:$('password').value})});token=result.access_token;if(!token)throw Error('Не получен токен входа');$('account').textContent='Вход выполнен';$('login').hidden=true;$('dashboard').hidden=false;await load()}catch(e){status('Вход не выполнен: '+e.message,true)}finally{$('password').value='';$('loginBtn').disabled=false}});
-$('logout').onclick=()=>{generation++;token=null;dataReady=false;db={};filtered=[];window.cskaImport?.reset();$('importToggle').disabled=true;$('dashboard').hidden=true;$('login').hidden=false; $('body').replaceChildren();$('stats').replaceChildren();status('Вы вышли из приложения.');};$('reload').onclick=load;
+$('logout').onclick=()=>{generation++;token=null;dataReady=false;db={};filtered=[];clearAnalytics();recordsMode=false;recordSelection=null;recordExport=[];$('recRows').replaceChildren();$('recDetailBody').replaceChildren();$('recLatest').replaceChildren();$('recordsPanel').hidden=true;$('normalView').hidden=false;window.cskaImport?.reset();$('importToggle').disabled=true;$('dashboard').hidden=true;$('login').hidden=false; $('body').replaceChildren();$('stats').replaceChildren();status('Вы вышли из приложения.');};$('reload').onclick=load;
 function select(id,values,all='Все'){const s=$(id),v=s.value;s.replaceChildren(new Option(all,''),...values.map(x=>new Option(names[x]||fmt('stage',x),x)));if([...s.options].some(o=>o.value===v))s.value=v}
 function allRows(){const mm=new Map((db.matches||[]).map(m=>[m.match_id,m]));const teams=db.team_match_stats||[], cs=new Map(teams.filter(x=>x.team==='ЦСКА').map(x=>[x.match_id,x])), op=new Map(teams.filter(x=>x.team!=='ЦСКА').map(x=>[x.match_id,x])); const periods=new Map((db.team_period_stats||[]).filter(x=>x.team!=='ЦСКА').map(x=>[x.match_id+'|'+x.period,x]));const goalies=new Map((db.goalie_match_stats||[]).map(x=>[x.match_id+'|'+x.team+'|'+x.number,x]));return (db[tab]||[]).filter(r=>['goal_events','penalty_events'].includes(tab)||r.team==='ЦСКА').map(r=>{const m=mm.get(r.match_id)||{},c=cs.get(r.match_id)||{},o=op.get(r.match_id)||{};const out={...m,...r,opponent:o.team,venue:c.home?'Дома':'В гостях',result:c.score>o.score?'Победа':c.score<o.score?'Поражение':'Ничья',scoreline:c.score+' : '+o.score};if(tab==='team_match_stats'){out.shots_against=o.shots;out.pp_pct=r.pp_attempts?100*r.pp_goals/r.pp_attempts:null}if(tab==='team_period_stats')out.shots_against=periods.get(r.match_id+'|'+r.period)?.shots;if(tab==='goalie_period_stats'){out.name=goalies.get(r.match_id+'|'+r.team+'|'+r.number)?.name;out.saves=r.shots_against==null||r.goals_against==null?null:r.shots_against-r.goals_against;out.save_pct=r.shots_against?100*out.saves/r.shots_against:null}return out})}
-function initTabs(){const n=$('tabs');n.replaceChildren();for(const [key,cols] of Object.entries(configs)){const b=document.createElement('button');b.textContent=cols[0];b.className=key===tab?'active':'';b.onclick=()=>{tab=key;sort='match_date';asc=false;$('metric').value='';$('min').value='';$('max').value='';initTabs();setupColumns();render()};n.append(b)}setupColumns()}
+function initTabs(){const n=$('tabs');n.replaceChildren();for(const [key,cols] of Object.entries(configs)){const b=document.createElement('button');b.textContent=cols[0];b.className=!recordsMode&&!anaMode&&key===tab?'active':'';b.onclick=()=>{recordsMode=false;anaMode="";tab=key;sort='match_date';asc=false;$('metric').value='';$('min').value='';$('max').value='';initTabs();setupColumns();render()};n.append(b)}const rb=document.createElement('button');rb.textContent='Рекорды';rb.className=recordsMode?'active':'';rb.onclick=()=>{recordsMode=true;anaMode="";recordSelection=null;initTabs();render()};n.append(rb);for(const [key,label] of Object.entries(anaTabs)){const b=recordCell('button',label);b.className=anaMode===key?'active':'';b.onclick=()=>{anaMode=key;recordsMode=false;anaSort=null;initTabs();render()};n.append(b)}$('recordsPanel').hidden=!recordsMode;$('analyticsPanel').hidden=!anaMode;$('normalView').hidden=recordsMode||!!anaMode;setupColumns()}
 function setupFilters(){const matches=db.matches||[], teams=db.team_match_stats||[];select('season',[...new Set(matches.map(r=>r.season))].sort());select('stage',[...new Set(matches.map(r=>r.stage))]);select('opp',[...new Set(teams.filter(r=>r.team!=='ЦСКА').map(r=>r.team))].sort((a,b)=>a.localeCompare(b,'ru')))}
 function setupColumns(){const cols=configs[tab].slice(1);if(!shown[tab])shown[tab]=new Set(cols.slice(0,tab==='team_match_stats'?14:tab==='player_match_stats'?17:cols.length));const root=$('columns');root.replaceChildren();for(const c of cols){const l=document.createElement('label'),i=document.createElement('input');i.type='checkbox';i.checked=shown[tab].has(c);i.onchange=()=>{if(i.checked)shown[tab].add(c);else shown[tab].delete(c);render()};l.append(i,document.createTextNode(names[c]||c));root.append(l)}select('metric',cols.filter(c=>!stringFields.has(c)),'Любой')}
-function fmt(c,v){if(v===null||v===undefined||v==='')return '—';if(c==='stage')return ({regular:'Регулярный чемпионат',playoff:'Плей-офф',other:'Другой'})[v]||String(v);if(c==='match_date')return String(v).split('-').reverse().join('.');if(c.endsWith('_seconds'))return Math.floor(v/60)+':'+String(v%60).padStart(2,'0');if(typeof v==='boolean')return v?'Да':'Нет';if(Array.isArray(v))return v.join(', ');if(typeof v==='number'&&!Number.isInteger(v))return v.toFixed(2).replace(/\.?0+$/,'');return String(v)}
-function render(){const cols=configs[tab].slice(1),m=$('metric').value,q=$('search').value.trim().toLowerCase();filtered=allRows().filter(r=>{for(const [id,c] of [['season','season'],['stage','stage'],['opp','opponent'],['venue','venue'],['result','result']])if($(id).value&&r[c]!==$(id).value)return false;if($('from').value&&r.match_date<$('from').value)return false;if($('to').value&&r.match_date>$('to').value)return false;if(q&&!cols.some(c=>fmt(c,r[c]).toLowerCase().includes(q)))return false;if(m&&($('min').value!==''||$('max').value!=='')){if(r[m]==null)return false;if($('min').value!==''&&Number(r[m])<Number($('min').value))return false;if($('max').value!==''&&Number(r[m])>Number($('max').value))return false}return true}).sort((a,b)=>{const x=a[sort],y=b[sort];if(x==null)return y==null?0:1;if(y==null)return -1;return (typeof x==='number'&&typeof y==='number'?x-y:String(x).localeCompare(String(y),'ru',{numeric:true}))*(asc?1:-1)});const displayed=cols.filter(c=>shown[tab].has(c));$('count').textContent='Строк: '+filtered.length;$('head').replaceChildren();const tr=document.createElement('tr');for(const c of displayed){const th=document.createElement('th'),b=document.createElement('button');b.textContent=(names[c]||c)+(c===sort?(asc?' ↑':' ↓'):'');b.onclick=()=>{asc=sort===c?!asc:true;sort=c;render()};th.append(b);tr.append(th)}$('head').append(tr);const frag=document.createDocumentFragment();for(const r of filtered){const row=document.createElement('tr');for(const c of displayed){const td=document.createElement('td');if(c==='source_url'&&typeof r[c]==='string'&&r[c].startsWith('https://www.khl.ru/')){const a=document.createElement('a');a.href=r[c];a.target='_blank';a.rel='noopener noreferrer';a.textContent='КХЛ';td.append(a)}else td.textContent=fmt(c,r[c]);row.append(td)}frag.append(row)}$('body').replaceChildren(frag);const values=filtered.map(r=>r[m|| (tab.startsWith('goalie')?'save_pct':'shots')]).filter(v=>typeof v==='number'&&Number.isFinite(v));const stats=$('stats');stats.replaceChildren();for(const [label,val] of [['Строки',filtered.length],['Матчи',new Set(filtered.map(r=>r.match_id)).size],['Мин. · '+(names[m||(tab.startsWith('goalie')?'save_pct':'shots')]||''),values.length?fmt(m,values.reduce((a,b)=>Math.min(a,b),Infinity)):'—'],['Макс.',values.length?fmt(m,values.reduce((a,b)=>Math.max(a,b),-Infinity)):'—'],['Среднее за строку',values.length?fmt(m,values.reduce((a,b)=>a+b,0)/values.length):'—']]){const d=document.createElement('div');d.className='stat';const s=document.createElement('strong');s.textContent=val;d.append(s,document.createTextNode(label));stats.append(d)}}
+function fmt(c,v){if(v===null||v===undefined||v==='')return '—';if(c==='stage')return ({regular:'Регулярный чемпионат',playoff:'Плей-офф',other:'Другой'})[v]||String(v);if(c==='match_date')return String(v).split('-').reverse().join('.');if(c.endsWith('_seconds'))return Math.floor(Math.round(v)/60)+':'+String(Math.round(v)%60).padStart(2,'0');if(typeof v==='boolean')return v?'Да':'Нет';if(Array.isArray(v))return v.join(', ');if(typeof v==='number'&&!Number.isInteger(v))return v.toFixed(2).replace(/\.?0+$/,'');return String(v)}
+function render(){if(anaMode){renderAnalytics();return}if(recordsMode){renderRecords();return}const cols=configs[tab].slice(1),m=$('metric').value,q=$('search').value.trim().toLowerCase();filtered=allRows().filter(r=>{for(const [id,c] of [['season','season'],['stage','stage'],['opp','opponent'],['venue','venue'],['result','result']])if($(id).value&&r[c]!==$(id).value)return false;if($('from').value&&r.match_date<$('from').value)return false;if($('to').value&&r.match_date>$('to').value)return false;if(q&&!cols.some(c=>fmt(c,r[c]).toLowerCase().includes(q)))return false;if(m&&($('min').value!==''||$('max').value!=='')){if(r[m]==null)return false;if($('min').value!==''&&Number(r[m])<Number($('min').value))return false;if($('max').value!==''&&Number(r[m])>Number($('max').value))return false}return true}).sort((a,b)=>{const x=a[sort],y=b[sort];if(x==null)return y==null?0:1;if(y==null)return -1;return (typeof x==='number'&&typeof y==='number'?x-y:String(x).localeCompare(String(y),'ru',{numeric:true}))*(asc?1:-1)});const displayed=cols.filter(c=>shown[tab].has(c));$('count').textContent='Строк: '+filtered.length;$('head').replaceChildren();const tr=document.createElement('tr');for(const c of displayed){const th=document.createElement('th'),b=document.createElement('button');b.textContent=(names[c]||c)+(c===sort?(asc?' ↑':' ↓'):'');b.onclick=()=>{asc=sort===c?!asc:true;sort=c;render()};th.append(b);tr.append(th)}$('head').append(tr);const frag=document.createDocumentFragment();for(const r of filtered){const row=document.createElement('tr');for(const c of displayed){const td=document.createElement('td');if(c==='source_url'&&typeof r[c]==='string'&&r[c].startsWith('https://www.khl.ru/')){const a=document.createElement('a');a.href=r[c];a.target='_blank';a.rel='noopener noreferrer';a.textContent='КХЛ';td.append(a)}else td.textContent=fmt(c,r[c]);row.append(td)}frag.append(row)}$('body').replaceChildren(frag);const values=filtered.map(r=>r[m|| (tab.startsWith('goalie')?'save_pct':'shots')]).filter(v=>typeof v==='number'&&Number.isFinite(v));const stats=$('stats');stats.replaceChildren();for(const [label,val] of [['Строки',filtered.length],['Матчи',new Set(filtered.map(r=>r.match_id)).size],['Мин. · '+(names[m||(tab.startsWith('goalie')?'save_pct':'shots')]||''),values.length?fmt(m,values.reduce((a,b)=>Math.min(a,b),Infinity)):'—'],['Макс.',values.length?fmt(m,values.reduce((a,b)=>Math.max(a,b),-Infinity)):'—'],['Среднее за строку',values.length?fmt(m,values.reduce((a,b)=>a+b,0)/values.length):'—']]){const d=document.createElement('div');d.className='stat';const s=document.createElement('strong');s.textContent=val;d.append(s,document.createTextNode(label));stats.append(d)}}
 for(const id of ['season','stage','opp','venue','result','from','to','search','metric','min','max'])$(id).addEventListener('input',render);$('reset').onclick=()=>{for(const id of ['season','stage','opp','venue','result','from','to','search','metric','min','max'])$(id).value='';sort='match_date';asc=false;render()};
 $('export').onclick=()=>{const cols=configs[tab].slice(1).filter(c=>shown[tab].has(c));const csv=v=>{let s=String(v??'');if(typeof v==='string'&&/^[\s]*[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};const data=[cols.map(c=>csv(names[c]||c)).join(';'),...filtered.map(r=>cols.map(c=>csv(r[c]===null||r[c]===undefined?'':typeof r[c]==='number'&&!c.endsWith('_seconds')?r[c]:fmt(c,r[c]))).join(';'))].join('\r\n');const u=URL.createObjectURL(new Blob(['\ufeff',data],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='cska-'+tab+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+// Records 0.4: purely derived from the authenticated, already loaded dataset.
+const recordMetrics={
+ team_match_stats:['shots','shots_against','score','opponent_score','score_diff','goals','opponent_goals','goal_conversion','shot_diff','attempts','missed','faceoffs_won','faceoffs','faceoff_pct','blocks','hits','attack_seconds','takeaways','interceptions','losses','pp_goals','pp_attempts','pp_pct','pp_seconds','penalties','penalty_minutes'],
+ team_period_stats:['shots','shots_against','goals','opponent_goals','goal_conversion','shot_diff','faceoffs_won','faceoffs','faceoff_pct','penalties','penalty_minutes'],
+ player_match_stats:['goals','assists','points','plus_minus','toi_seconds','shifts','shots','goal_conversion','attempts','missed','blocks','hits','takeaways','interceptions','faceoffs_won','faceoffs','faceoff_pct','penalties','penalty_minutes','p1_seconds','p1_shifts','p2_seconds','p2_shifts','p3_seconds','p3_shifts','ot_seconds','ot_shifts','attack_time_seconds'],
+ goalie_match_stats:['save_pct','saves','shots_against','goals_against','toi_seconds'],
+ goalie_period_stats:['save_pct','saves','shots_against','goals_against']
+};
+const recordLevelNames={team_match_stats:'Команда за матч',team_period_stats:'Команда за период',player_match_stats:'Игроки за матч',goalie_match_stats:'Вратари за матч',goalie_period_stats:'Вратари за период'};
+const recordLabels={...names,score:'Забито (итоговый счёт)',opponent_score:'Пропущено (итоговый счёт)',score_diff:'Разница шайб (по счёту)',opponent_goals:'Пропущено игровых голов',goal_conversion:'Реализация бросков в створ, %',shot_diff:'Разница бросков в створ'};
+const recordPercent=new Set(['faceoff_pct','pp_pct','save_pct','goal_conversion']);
+let recordsMode=false,recordSelection=null,recordExport=[];
+const finite=v=>typeof v==='number'&&Number.isFinite(v);
+const difference=(a,b)=>finite(a)&&finite(b)?a-b:null;
+const percent=(a,b)=>finite(a)&&finite(b)&&b>0?100*a/b:null;
+function recordRows(database,level,filters={}){
+ const matchMap=new Map((database.matches||[]).map(r=>[r.match_id,r]));
+ const teamMap=new Map(), oppMap=new Map(),oppPeriods=new Map(),goalieMap=new Map();
+ for(const r of database.team_match_stats||[])(r.team==='ЦСКА'?teamMap:oppMap).set(r.match_id,r);
+ for(const r of database.team_period_stats||[])if(r.team!=='ЦСКА')oppPeriods.set(r.match_id+'|'+r.period,r);
+ for(const r of database.goalie_match_stats||[])if(r.team==='ЦСКА')goalieMap.set(r.match_id+'|'+r.number,r);
+ const q=(filters.person||'').trim().toLocaleLowerCase('ru').replace(/ё/g,'е');
+ const output=[];
+ for(const r of database[level]||[]){
+  if(r.team!=='ЦСКА')continue;
+  const m=matchMap.get(r.match_id),c=teamMap.get(r.match_id),o=oppMap.get(r.match_id);
+  if(!m||!c||!o)continue;
+  const row={...m,...r,opponent:o.team,venue:c.home===true?'Дома':c.home===false?'В гостях':null,result:finite(c.score)&&finite(o.score)?c.score>o.score?'Победа':c.score<o.score?'Поражение':'Ничья':null,scoreline:finite(c.score)&&finite(o.score)?c.score+' : '+o.score:null};
+  if(level==='team_match_stats')Object.assign(row,{shots_against:o.shots,opponent_score:o.score,opponent_goals:o.goals,score_diff:difference(c.score,o.score),pp_pct:percent(c.pp_goals,c.pp_attempts)});
+  if(level==='team_period_stats'){const opp=oppPeriods.get(r.match_id+'|'+r.period);row.shots_against=opp?.shots;row.opponent_goals=opp?.goals}
+  if(level.startsWith('team_'))row.shot_diff=difference(row.shots,row.shots_against);
+  if(!level.startsWith('goalie')){row.goal_conversion=percent(row.goals,row.shots);if(row.faceoffs===0)row.faceoff_pct=null;}
+  if(level==='player_match_stats'&&(row.played!==true||row.position==='в'))continue;
+  if(level==='goalie_match_stats'&&!(finite(row.toi_seconds)&&row.toi_seconds>0))continue;
+  if(level==='goalie_period_stats'){
+   const goalie=goalieMap.get(r.match_id+'|'+r.number);
+   if(!goalie||!finite(goalie.toi_seconds)||goalie.toi_seconds<=0||!finite(row.shots_against)||row.shots_against<=0)continue;
+   row.name=goalie.name;row.saves=difference(row.shots_against,row.goals_against);row.save_pct=percent(row.saves,row.shots_against);
+  }
+  if(level==='goalie_match_stats'&&(!finite(row.shots_against)||row.shots_against<=0))row.save_pct=null;
+  if(['season','stage','opponent','venue','result'].some(k=>filters[k]&&row[k]!==filters[k]))continue;
+  if(filters.from&&(!row.match_date||row.match_date<filters.from))continue;
+  if(filters.to&&(!row.match_date||row.match_date>filters.to))continue;
+  if(filters.period&&String(row.period)!==String(filters.period))continue;
+  if(q&&!String(row.name||'').toLocaleLowerCase('ru').replace(/ё/g,'е').includes(q))continue;
+  output.push(row);
+ }
+ return output;
+}
+function metricValue(row,key){
+ const v=row[key];if(!finite(v))return null;
+ // Percentage extremes use the displayed precision, including ties.
+ return recordPercent.has(key)?Math.round(v*100)/100:v;
+}
+function calculateRecord(rows,key){
+ let lo=null,hi=null,min=[],max=[],count=0;
+ for(const row of rows){
+  const v=metricValue(row,key);if(v===null)continue;count++;
+  if(lo===null||v<lo){lo=v;min=[row]}else if(v===lo)min.push(row);
+  if(hi===null||v>hi){hi=v;max=[row]}else if(v===hi)max.push(row);
+ }
+ return {key,lo,hi,min,max,count,total:rows.length};
+}
+function latestRecords(rows,metrics){
+ const dates=rows.map(r=>r.match_date).filter(Boolean).sort();const date=dates.at(-1);
+ if(!date)return {date:null,items:[]};
+ const current=rows.filter(r=>r.match_date===date),previous=rows.filter(r=>r.match_date<date),items=[];
+ if(current.length!==1||!previous.length)return {date,items};
+ for(const key of metrics){
+  const v=metricValue(current[0],key),p=calculateRecord(previous,key);
+  if(v===null||!p.count)continue;
+  if(v<p.lo)items.push({key,value:v,old:p.lo,type:'Новый минимум'});
+  else if(v>p.hi)items.push({key,value:v,old:p.hi,type:'Новый максимум'});
+  else if(v===p.lo&&v===p.hi)items.push({key,value:v,old:p.lo,type:'Повтор обоих экстремумов'});
+  else if(v===p.lo)items.push({key,value:v,old:p.lo,type:'Повтор минимума'});
+  else if(v===p.hi)items.push({key,value:v,old:p.hi,type:'Повтор максимума'});
+ }
+ return {date,items,opponent:current[0].opponent};
+}
+function recordFmt(key,v){
+ if(v==null)return '—';
+ if(key.endsWith('_seconds')&&finite(v))return Math.floor(Math.round(v)/60)+':'+String(Math.round(v)%60).padStart(2,'0');
+ return finite(v)?v.toLocaleString('ru-RU',{maximumFractionDigits:2})+(recordPercent.has(key)?' %':''):String(v);
+}
+function recordCell(tag,value){const e=document.createElement(tag);e.textContent=value??'—';return e}
+function recordFilters(){
+ return {season:$('recSeason').value,stage:$('recStage').value,opponent:$('recOpp').value,venue:$('recVenue').value,result:$('recResult').value,from:$('recFrom').value,to:$('recTo').value,period:$('recPeriod').value,person:$('recPerson').value};
+}
+function setupRecordOptions(){
+ const m=db.matches||[],t=db.team_match_stats||[];
+ select('recSeason',[...new Set(m.map(x=>x.season).filter(Boolean))].sort().reverse());
+ select('recStage',[...new Set(m.map(x=>x.stage).filter(Boolean))]);
+ select('recOpp',[...new Set(t.filter(x=>x.team!=='ЦСКА').map(x=>x.team).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ru')));
+}
+function setupRecordLevel(){
+ const level=$('recLevel').value;
+ $('recPersonWrap').hidden=level.startsWith('team');
+ $('recPeriodWrap').hidden=!level.endsWith('period_stats');
+ $('recPerson').value='';$('recPeriod').value='';
+ const m=$('recMetric');m.replaceChildren(new Option('Все показатели',''),...recordMetrics[level].map(x=>new Option(recordLabels[x]||x,x)));
+ if(level==='team_match_stats')m.value='shots';
+ recordSelection=null;
+}
+function recSummaryDetail(record,side){
+ const rows=record[side].slice().sort((a,b)=>String(b.match_date).localeCompare(String(a.match_date)));
+ const label=side==='min'?'Минимум':'Максимум',value=side==='min'?record.lo:record.hi;
+ $('recDetailTitle').textContent=(recordLabels[record.key]||record.key)+' — '+label.toLowerCase()+': '+recordFmt(record.key,value);
+ $('recDetailNote').textContent='Совпадений: '+rows.length+' · матчей: '+new Set(rows.map(r=>r.match_id)).size+'. Показаны все совпадения, включая равные значения.';
+ const head=$('recDetailHead'),body=$('recDetailBody');head.replaceChildren();body.replaceChildren();
+ const columns=[['match_date','Дата'],['season','Сезон'],['stage','Этап'],['opponent','Соперник'],['venue','Площадка'],['scoreline','Счёт ЦСКА']];
+ if(!$('recPersonWrap').hidden)columns.push(['name','Игрок / вратарь']);
+ if(!$('recPeriodWrap').hidden)columns.push(['period','Период']);
+ columns.push(['mode','Тип матча'],[record.key,'Значение'],['source_url','Источник']);
+ const tr=document.createElement('tr');for(const [,l] of columns)tr.append(recordCell('th',l));head.append(tr);
+ const frag=document.createDocumentFragment();
+ for(const r of rows){
+  const tr=document.createElement('tr');
+  for(const [k] of columns){
+   const td=recordCell('td',k===record.key?recordFmt(k,metricValue(r,k)):fmt(k,r[k]));
+   if(k==='source_url'){
+    td.textContent='';if(typeof r.source_url==='string'&&r.source_url.startsWith('https://www.khl.ru/')){const a=document.createElement('a');a.href=r.source_url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='КХЛ';td.append(a)}else td.textContent=r.source_file||'—';
+   }
+   tr.append(td);
+  }
+  frag.append(tr);
+ }
+ body.append(frag);$('recDetail').hidden=false;
+}
+function renderRecords(){
+ const level=$('recLevel').value,filters=recordFilters(),keys=$('recMetric').value?[$('recMetric').value]:recordMetrics[level],rows=recordRows(db,level,filters);
+ const matchCount=new Set(rows.map(r=>r.match_id)).size;
+ const dates=rows.map(r=>r.match_date).filter(Boolean).sort();
+ $('recCoverage').textContent='Выборка: '+matchCount+' матчей · '+rows.length+' строк'+(dates.length?' · '+fmt('match_date',dates[0])+' — '+fmt('match_date',dates.at(-1)):'')+'. История может быть неполной.';
+ const summary=$('recRows');summary.replaceChildren();recordExport=[];
+ const entries=keys.map(k=>calculateRecord(rows,k));const valid=entries.filter(e=>e.count);
+ for(const e of entries){
+  const tr=document.createElement('tr');tr.append(recordCell('td',recordLabels[e.key]||e.key),recordCell('td',e.count+' / '+e.total));
+  for(const side of ['min','max']){
+   const td=document.createElement('td'),value=side==='min'?e.lo:e.hi;
+   if(value===null)td.textContent='—';else{const b=recordCell('button',recordFmt(e.key,value)+' · '+e[side].length+' совп.');b.className='record-link';b.onclick=()=>{recordSelection={key:e.key,side};recSummaryDetail(e,side)};td.append(b)}
+   tr.append(td);
+   if(value!==null)for(const r of e[side])recordExport.push({indicator:recordLabels[e.key]||e.key,extreme:side==='min'?'Минимум':'Максимум',value,match_date:r.match_date,season:r.season,stage:fmt('stage',r.stage),opponent:r.opponent,venue:r.venue,scoreline:r.scoreline,name:r.name,period:r.period,source_file:r.source_file,source_url:r.source_url});
+  }
+  summary.append(tr);
+ }
+ $('recExport').disabled=!recordExport.length;$('recEmpty').hidden=valid.length>0;
+ $('recDetail').hidden=true;
+ const choice=recordSelection&&valid.find(e=>e.key===recordSelection.key);
+ if(choice)recSummaryDetail(choice,recordSelection.side);
+ else if(valid.length===1){recordSelection={key:valid[0].key,side:'min'};recSummaryDetail(valid[0],'min')}
+ const last=$('recLatest');last.replaceChildren();$('recLatestBox').hidden=level!=='team_match_stats'||!rows.length;
+ if(level==='team_match_stats'&&rows.length){
+  const l=latestRecords(rows,keys);$('recLatestTitle').textContent=l.date?'Последний матч выборки: '+fmt('match_date',l.date)+(l.opponent?' · '+l.opponent:''):'Последний матч выборки';
+  if(!l.items.length)last.append(recordCell('li','Нет новых или повторённых экстремумов по выбранным показателям либо недостаточно предыдущих матчей.'));
+  else for(const item of l.items){const li=recordCell('li',(recordLabels[item.key]||item.key)+': '+recordFmt(item.key,item.value)+' — '+item.type.toLowerCase()+' (ранее '+recordFmt(item.key,item.old)+')');last.append(li)}
+ }
+}
+function initRecordUI(){
+ $('recLevel').replaceChildren(...Object.entries(recordLevelNames).map(([key,label])=>new Option(label,key)));$('recLevel').value='team_match_stats';
+ setupRecordLevel();
+ $('recLevel').onchange=()=>{setupRecordLevel();renderRecords()};
+ for(const id of ['recSeason','recStage','recOpp','recVenue','recResult','recFrom','recTo','recPerson','recPeriod','recMetric'])$(id).addEventListener('input',()=>{recordSelection=null;renderRecords()});
+ $('recReset').onclick=()=>{for(const id of ['recSeason','recStage','recOpp','recVenue','recResult','recFrom','recTo','recPerson','recPeriod'])$(id).value='';recordSelection=null;renderRecords()};
+ $('recExport').onclick=()=>{
+  const cols=[['indicator','Показатель'],['extreme','Экстремум'],['value','Значение (время в секундах)'],['match_date','Дата'],['season','Сезон'],['stage','Этап'],['opponent','Соперник'],['venue','Площадка'],['scoreline','Счёт ЦСКА'],['name','Игрок'],['period','Период'],['source_file','Файл'],['source_url','URL']];
+  const csv=v=>{let s=String(v??'');if(typeof v==='string'&&/^[\s]*[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
+  const text=[cols.map(x=>csv(x[1])).join(';'),...recordExport.map(r=>cols.map(x=>csv(r[x[0]])).join(';'))].join('\r\n');
+  const u=URL.createObjectURL(new Blob(['\ufeff',text],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='cska-records.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);
+ };
+}
+
+// Version 0.8 analytics. Calculations in browser, no changes to DB or RPC.
+const anaTabs={series:'Серии',charts:'Графики',compare:'Сравнение игроков',history:'История сезонов',query:'Поиск по вопросам'};
+let anaMode='',anaExportData=null,compareIds=[],queryActive='',seriesPicked=null,anaCache=null,anaSort=null;
+const normName=s=>String(s??'').toLocaleLowerCase('ru').replace(/ё/g,'е').replace(/[^а-яa-z0-9]+/g,' ').trim();
+const roleName=p=>p==='в'?'Вратарь':p==='з'?'Защитник':p==='н'?'Нападающий':'Полевой игрок';
+function personKey(r,goalie=false){return (goalie?'в':'п')+'|'+normName(r.name)}
+function analyticsData(database){
+ const team=recordRows(database,'team_match_stats',{}).sort((a,b)=>a.match_date.localeCompare(b.match_date)||String(a.match_id).localeCompare(String(b.match_id)));
+ const skaters=recordRows(database,'player_match_stats',{}),goalies=recordRows(database,'goalie_match_stats',{});
+ const teamById=new Map(team.map(r=>[r.match_id,r])),profiles=new Map();
+ for(const [rows,isGoalie] of [[skaters,false],[goalies,true]])for(const r of rows){
+  if(!r.name||!teamById.has(r.match_id))continue;
+  const key=personKey(r,isGoalie);
+  if(!profiles.has(key))profiles.set(key,{id:key,name:r.name,roles:new Set(),rows:[],byMatch:new Map(),officialIds:new Set(),goalie:isGoalie});
+  const p=profiles.get(key);p.roles.add(isGoalie?'в':r.position);if(r.official_player_id)p.officialIds.add(String(r.official_player_id));
+  // Duplicate same-name rows in one game cannot safely be merged.
+  if(p.byMatch.has(r.match_id)){p.byMatch.set(r.match_id,null)}else p.byMatch.set(r.match_id,r);
+ }
+ for(const [id,p] of profiles){if(p.officialIds.size>1){profiles.delete(id);continue}p.rows=[...p.byMatch.values()].filter(Boolean);p.label=p.name+' · '+[...p.roles].map(roleName).join(' / ')}
+ // Normalize same-name profiles; multiple official IDs are flagged, never presented as certain player identity.
+ return {team,teamById,profiles};
+}
+function anaData(){if(!anaCache||anaCache.database!==db)anaCache={database:db,...analyticsData(db)};return anaCache}
+function anaFilters(series=false){return {season:$('anaSeason').value,stage:$('anaStage').value,opponent:series?'':$('anaOpp').value,venue:series?'':$('anaVenue').value,result:series?'':$('anaResult').value,from:$('anaFrom').value,to:$('anaTo').value}}
+function anaMatches(data,filter){return data.team.filter(r=>['season','stage','opponent','venue','result'].every(k=>!filter[k]||r[k]===filter[k])&&(!filter.from||r.match_date>=filter.from)&&(!filter.to||r.match_date<=filter.to))}
+function adjacent(a,b){return !!a&&!!b&&a.season===b.season&&a.stage===b.stage&&Number.isInteger(a.team_game)&&Number.isInteger(b.team_game)&&b.team_game===a.team_game+1}
+function profileRows(profile,matches){return profile?matches.map(r=>profile.byMatch.get(r.match_id)).filter(Boolean):matches}
+function statValues(rows,key){return rows.map(r=>r[key]).filter(finite)}
+function sumMetric(rows,key){const a=statValues(rows,key);return {value:a.length?a.reduce((s,v)=>s+v,0):null,n:a.length,total:rows.length}}
+function averageMetric(rows,key){const a=sumMetric(rows,key);return {...a,value:a.n?a.value/a.n:null}}
+function ratioMetric(rows,numerator,denominator){
+ const a=rows.filter(r=>finite(r[numerator])&&finite(r[denominator])&&r[denominator]>=0);
+ const den=a.reduce((s,r)=>s+r[denominator],0);return {value:den?100*a.reduce((s,r)=>s+r[numerator],0)/den:null,n:a.length,total:rows.length};
+}
+function statText(s,key){return recordFmt(key,s.value)+(s.value!==null&&s.n<s.total?' ('+s.n+'/'+s.total+')':'')}
+const anaProfileMetric={team:['shots','shots_against','goals','opponent_goals','score_diff','goal_conversion','faceoff_pct','blocks','hits','pp_pct','penalty_minutes','attack_seconds'],skater:['goals','assists','points','plus_minus','shots','goal_conversion','toi_seconds','shifts','blocks','hits','faceoff_pct','penalty_minutes'],goalie:['save_pct','saves','shots_against','goals_against','toi_seconds']};
+function anaProfileType(p){return !p?'team':p.goalie?'goalie':'skater'}
+function anaLabel(key){return recordLabels[key]||key}
+function anaOptions(id,items,fallback=''){const el=$(id),v=el.value;el.replaceChildren(...items.map(x=>new Option(x[1],x[0])));el.value=items.some(x=>x[0]===v)?v:items.some(x=>x[0]===fallback)?fallback:(items[0]?.[0]||'')}
+function anaSetup(){
+ setupRecordOptions();anaCache=null;const d=anaData();
+ select('anaSeason',[...new Set(d.team.map(x=>x.season))].sort().reverse());
+ select('anaStage',[...new Set(d.team.map(x=>x.stage))]);select('anaOpp',[...new Set(d.team.map(x=>x.opponent))].sort((a,b)=>a.localeCompare(b,'ru')));
+ const people=[...d.profiles.values()].sort((a,b)=>a.name.localeCompare(b.name,'ru')).map(p=>[p.id,p.label]);
+ for(const id of ['chartPerson','historyPerson'])anaOptions(id,[['','Команда ЦСКА'],...people]);
+ compareIds=compareIds.filter(id=>d.profiles.has(id));setupComparePick();setupSeriesPerson();setupChartMetrics();setupHistoryMetrics();
+}
+function setupChartMetrics(){const p=anaData().profiles.get($('chartPerson').value);const keys=anaProfileMetric[anaProfileType(p)];anaOptions('chartMetric',keys.map(k=>[k,anaLabel(k)]),p?p.goalie?'save_pct':'points':'shots')}
+function setupHistoryMetrics(){const p=anaData().profiles.get($('historyPerson').value);const keys=anaProfileMetric[anaProfileType(p)];anaOptions('historyMetric',keys.map(k=>[k,anaLabel(k)]),p?p.goalie?'save_pct':'points':'shots')}
+function setupComparePick(){const q=normName($('compareSearch').value),ps=[...anaData().profiles.values()].filter(p=>!compareIds.includes(p.id)&&(!q||normName(p.name).includes(q))).sort((a,b)=>a.name.localeCompare(b.name,'ru'));anaOptions('comparePick',[['','Выберите хоккеиста'],...ps.map(p=>[p.id,p.label])]);$('compareAdd').disabled=compareIds.length>=6||!ps.length}
+function anaCards(id,items){const el=$(id);el.replaceChildren();for(const [v,l] of items){const d=document.createElement('div');d.className='stat';d.append(recordCell('strong',v),document.createTextNode(l));el.append(d)}}
+function anaTable(id,cols,rows,opts={}){
+ const root=$(id);root.replaceChildren();if(!rows.length){root.append(recordCell('p','Нет данных для выбранных условий.'));if(opts.export!==false)anaExportData=null;return}
+ const mapped=rows.map((r,i)=>({r,i}));
+ if(anaSort?.table===id){const {col,asc}=anaSort;const c=cols[col];if(c)mapped.sort((a,b)=>{const x=opts.raw?.(a.r,c[0])??a.r[c[0]],y=opts.raw?.(b.r,c[0])??b.r[c[0]];if(x==null)return y==null?0:1;if(y==null)return -1;return (typeof x==='number'&&typeof y==='number'?x-y:String(x).localeCompare(String(y),'ru',{numeric:true}))*(asc?1:-1)})}
+ const wrap=document.createElement('div');wrap.className='tablewrap';const table=document.createElement('table'),head=document.createElement('thead'),body=document.createElement('tbody'),tr=document.createElement('tr');
+ for(const [i,c] of cols.entries()){const th=document.createElement('th');if(opts.sort!==false){const b=recordCell('button',c[1]+(anaSort?.table===id&&anaSort.col===i?(anaSort.asc?' ↑':' ↓'):''));b.onclick=()=>{anaSort={table:id,col:i,asc:anaSort?.table===id&&anaSort.col===i?!anaSort.asc:true};renderAnalytics()};th.append(b)}else th.textContent=c[1];tr.append(th)}head.append(tr);
+ const val=(r,k)=>opts.format?opts.format(r,k):fmt(k,r[k]);
+ const frag=document.createDocumentFragment();
+ let lastGroup=null;for(const {r} of mapped){if(opts.group&&r.group!==lastGroup){lastGroup=r.group;const gh=document.createElement('tr');gh.className='ana-section-row';const gt=recordCell('td',opts.group[r.group]||r.group);gt.colSpan=cols.length;gh.append(gt);frag.append(gh)}const tr=document.createElement('tr');for(const [k] of cols){const td=recordCell('td',val(r,k));if(opts.click&&k===cols[0][0]){td.textContent='';const b=recordCell('button',val(r,k));b.className='ana-click';b.onclick=()=>opts.click(r);td.append(b)}tr.append(td)}frag.append(tr)}
+ body.append(frag);table.append(head,body);wrap.append(table);root.append(wrap);
+ if(opts.export!==false)anaExportData={name:id,headers:cols.map(c=>c[1]),rows:mapped.map(({r})=>cols.map(([k])=>val(r,k)))};
+}
+function anaExport(){if(!anaExportData)return;const esc=v=>{let s=String(v??'');if(/^[\s]*[=+\-@\t\r]/.test(s)&&!/^[-+]?\d+(?:[.,]\d+)?$/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};const csv=[anaExportData.headers,...anaExportData.rows].map(r=>r.map(esc).join(';')).join('\r\n');const u=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='cska-'+anaExportData.name+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+const seriesDefs={
+ wins:{label:'Команда · победы подряд',kind:'team',check:r=>r.result==null?null:r.result==='Победа'},
+ losses:{label:'Команда · поражения подряд',kind:'team',check:r=>r.result==null?null:r.result==='Поражение'},
+ shutouts:{label:'Команда · матчи без игровых пропущенных голов',kind:'team',check:r=>finite(r.opponent_goals)?r.opponent_goals===0:null},
+ scoring:{label:'Команда · матчи с игровыми голами',kind:'team',check:r=>finite(r.goals)?r.goals>0:null},
+ noGoals:{label:'Команда · матчи без игровых голов',kind:'team',check:r=>finite(r.goals)?r.goals===0:null},
+ playerGoals:{label:'Игроки · матчи с голами',kind:'skater',check:r=>finite(r.goals)?r.goals>0:null},
+ playerAssists:{label:'Игроки · матчи с передачами',kind:'skater',check:r=>finite(r.assists)?r.assists>0:null},
+ playerPoints:{label:'Игроки · матчи с очками',kind:'skater',check:r=>finite(r.points)?r.points>0:null},
+ playerShots:{label:'Игроки · матчи с бросками в створ',kind:'skater',check:r=>finite(r.shots)?r.shots>0:null},
+ goalieZero:{label:'Вратари · выходы без пропущенных голов',kind:'goalie',check:r=>finite(r.goals_against)?r.goals_against===0:null},
+ goalie90:{label:'Вратари · не менее 90% отражённых бросков',kind:'goalie',check:r=>finite(r.save_pct)&&r.shots_against>0?r.save_pct>=90:null}
+};
+function calcSeries(matches,def,profile=null){
+ const runs=[];let run=[],prev=null;const close=()=>{if(run.length)runs.push(run);run=[]};
+ for(const m of matches){if(!adjacent(prev,m))close();const r=profile?profile.byMatch.get(m.match_id):m;const value=r?def.check(r):null;if(value===true)run.push(m);else close();prev=m}
+ const last=matches.at(-1);const current=run.length&&last?.match_id===run.at(-1).match_id?run.length:0;close();
+ const best=runs.reduce((n,r)=>Math.max(n,r.length),0);
+ return {best,current,runs,bestRuns:runs.filter(r=>r.length===best),games:profile?profileRows(profile,matches).length:matches.length};
+}
+function setupSeriesPerson(){const d=anaData(),def=seriesDefs[$('seriesMetric').value]||seriesDefs.wins;$('seriesPersonWrap').hidden=def.kind==='team';anaOptions('seriesPerson',[['','Все хоккеисты'],...[...d.profiles.values()].filter(p=>anaProfileType(p)===def.kind).sort((a,b)=>a.name.localeCompare(b.name,'ru')).map(p=>[p.id,p.label])])}
+function renderSeries(d,matches){
+ const def=seriesDefs[$('seriesMetric').value]||seriesDefs.wins,selected=$('seriesPerson').value;
+ const ps=def.kind==='team'?[null]:[...d.profiles.values()].filter(p=>anaProfileType(p)===def.kind&&(!selected||selected===p.id));
+ const rows=ps.map(p=>({name:p?.label||'ЦСКА',id:p?.id||'',...calcSeries(matches,def,p)})).filter(r=>r.games).sort((a,b)=>b.best-a.best||b.current-a.current||a.name.localeCompare(b.name,'ru'));
+ anaCards('seriesCards',[[rows.length?Math.max(...rows.map(r=>r.best)):'—','Самая длинная серия'],[rows.length?Math.max(...rows.map(r=>r.current)):'—','На конец выборки'],[matches.length,'Матчей в выборке']]);
+ anaTable('seriesTable',[['name','Участник'],['best','Лучшая серия'],['current','На конец'],['games','Матчей с участием'],['ties','Сколько лучших серий']],rows.map(r=>({...r,ties:r.bestRuns.length})),{click:r=>{seriesPicked=r.id;renderAnalytics()}});
+ const detail=rows.find(x=>x.id===seriesPicked)||rows[0];const root=$('seriesDetail');root.replaceChildren();
+ if(detail){root.append(recordCell('h3',detail.name+' · все лучшие серии'));if(!detail.bestRuns.length)root.append(recordCell('p','Серий нет.'));for(const run of detail.bestRuns){const det=document.createElement('details');det.append(recordCell('summary',run.length+' матчей · '+fmt('match_date',run[0].match_date)+' — '+fmt('match_date',run.at(-1).match_date)));const ul=document.createElement('ul');for(const m of run)ul.append(recordCell('li',fmt('match_date',m.match_date)+' · '+m.opponent+' · '+m.scoreline));det.append(ul);root.append(det)}}
+}
+function metricAggregate(rows,key,average=true){
+ if(key==='goal_conversion')return ratioMetric(rows,'goals','shots');
+ if(key==='faceoff_pct')return ratioMetric(rows,'faceoffs_won','faceoffs');
+ if(key==='pp_pct')return ratioMetric(rows,'pp_goals','pp_attempts');
+ if(key==='save_pct')return ratioMetric(rows,'saves','shots_against');
+ return average?averageMetric(rows,key):sumMetric(rows,key);
+}
+function graphPoints(matches,p,key){return matches.map(m=>{const r=p?p.byMatch.get(m.match_id):m;return {...m,value:r?metricValue(r,key):null,participated:!!r}})}
+function drawChart(points,key,style){
+ const canvas=$('chartCanvas'),ctx=canvas.getContext?.('2d');if(!ctx)return;
+ const W=Math.max(850,Math.min(6000,points.length*22+100)),H=330;canvas.width=W;canvas.height=H;canvas.style.width=W+'px';
+ const L=68,R=W-25,T=25,B=H-60;ctx.clearRect(0,0,W,H);ctx.font='12px system-ui';ctx.fillStyle='#5a6980';
+ const values=points.map(p=>p.value).filter(finite);
+ if(!values.length){ctx.fillText('Нет известных значений',L,50);return}
+ let low=Math.min(0,...values),high=Math.max(0,...values);if(low===high)high=low+1;
+ const y=v=>B-(v-low)/(high-low)*(B-T),x=i=>L+(i+.5)*(R-L)/points.length;
+ for(let i=0;i<=4;i++){const v=low+(high-low)*i/4;ctx.strokeStyle='#e3e8f0';ctx.beginPath();ctx.moveTo(L,y(v));ctx.lineTo(R,y(v));ctx.stroke();ctx.fillStyle='#5a6980';ctx.fillText(recordFmt(key,Number(v.toFixed(key.endsWith('_seconds')?0:1))),4,y(v)+4)}
+ const step=Math.max(1,Math.ceil(points.length/12));for(let i=0;i<points.length;i+=step){ctx.save();ctx.translate(x(i),B+12);ctx.rotate(-Math.PI/5);ctx.fillStyle='#5a6980';ctx.fillText(fmt('match_date',points[i].match_date).slice(0,5),0,10);ctx.restore()}
+ ctx.lineWidth=2;ctx.strokeStyle='#1d477c';
+ for(let i=0;i<points.length;i++){const p=points[i],v=p.value;if(!finite(v))continue;
+  if(style==='bar'){ctx.fillStyle=v<0?'#c92539':'#234a80';const z=y(0),h=y(v);ctx.fillRect(x(i)-Math.min(15,(R-L)/points.length*.34),Math.min(z,h),Math.min(30,(R-L)/points.length*.68),Math.max(1,Math.abs(z-h)))}
+  else {if(i&&finite(points[i-1].value)&&adjacent(points[i-1],p)){ctx.beginPath();ctx.moveTo(x(i-1),y(points[i-1].value));ctx.lineTo(x(i),y(v));ctx.stroke()}ctx.fillStyle='#234a80';ctx.beginPath();ctx.arc(x(i),y(v),3.2,0,Math.PI*2);ctx.fill()}
+ }
+}
+function renderCharts(d,matches){const p=d.profiles.get($('chartPerson').value),key=$('chartMetric').value,pts=graphPoints(matches,p,key),v=pts.map(x=>x.value).filter(finite),avg=metricAggregate(profileRows(p,matches),key);
+ anaCards('chartCards',[[v.length,'Известных значений'],[v.length?recordFmt(key,Math.min(...v)):'—','Минимум'],[v.length?recordFmt(key,Math.max(...v)):'—','Максимум'],[recordFmt(key,avg.value),'Среднее / взвешенный %']]);
+ $('chartNote').textContent=(p?p.label:'Команда ЦСКА')+' · '+anaLabel(key)+'. Разрывы линии — отсутствующие значения, пропуски матчей или границы сезона и этапа.';
+ drawChart(pts,key,$('chartStyle').value);
+ anaTable('chartTable',[['match_date','Дата'],['season','Сезон'],['opponent','Соперник'],['scoreline','Счёт ЦСКА'],['participated','Участвовал'],['value',anaLabel(key)],['source_file','Протокол']],pts,{format:(r,k)=>k==='value'?recordFmt(key,r.value):fmt(k,r[k])});
+}
+const cmpMetrics=[
+ ['games','Матчей с участием','common'],['toi_seconds','Время на льду, всего','common'],['avg_toi','Время на льду за матч','common'],
+ ['goals','Полевые · голы','skater'],['assists','Передачи','skater'],['points','Очки','skater'],['avg_points','Очки за матч','skater'],['plus_minus','+/-','skater'],['shots','Броски в створ','skater'],['avg_shots','Броски за матч','skater'],['goal_conversion','Реализация бросков, %','skater'],['blocks','Блокированные броски','skater'],['hits','Силовые приёмы','skater'],['penalty_minutes','Штрафные минуты','skater'],['faceoff_pct','Вбрасывания, %','skater'],
+ ['shots_against','Вратари · броски по воротам','goalie'],['saves','Сейвы','goalie'],['goals_against','Пропущенные голы','goalie'],['save_pct','Отражённые броски, %','goalie'],['gaa','Пропущено за 60 минут','goalie'],['zero','Выходы без пропущенных голов','goalie']
+];
+function compareMetric(rows,key){
+ if(key==='games')return {value:rows.length,n:rows.length,total:rows.length};
+ if(key==='avg_toi')return averageMetric(rows,'toi_seconds');
+ if(key==='avg_points')return averageMetric(rows,'points');
+ if(key==='avg_shots')return averageMetric(rows,'shots');
+ if(['goal_conversion','faceoff_pct','save_pct'].includes(key))return metricAggregate(rows,key);
+ if(key==='gaa'){const a=rows.filter(r=>finite(r.goals_against)&&finite(r.toi_seconds)&&r.toi_seconds>0);const den=a.reduce((s,r)=>s+r.toi_seconds,0);return {value:den?3600*a.reduce((s,r)=>s+r.goals_against,0)/den:null,n:a.length,total:rows.length}}
+ if(key==='zero'){const a=rows.filter(r=>finite(r.goals_against));return {value:a.length?a.filter(r=>r.goals_against===0).length:null,n:a.length,total:rows.length}}
+ return sumMetric(rows,key);
+}
+function renderCompare(d,matches){const ps=compareIds.map(id=>d.profiles.get(id)).filter(Boolean),root=$('compareChosen');root.replaceChildren();
+ for(const p of ps){const b=recordCell('button',p.label+' ×');b.className='selected-person';b.onclick=()=>{compareIds=compareIds.filter(id=>id!==p.id);setupComparePick();renderAnalytics()};root.append(b)}
+ $('compareNotice').textContent=ps.length<2?'Выберите минимум двух хоккеистов.':'В скобках — число известных строк из всех матчей участия, если протоколы неполны. Идентификация по имени; возможны совпадения имён между сезонами. При известных разных ID одноимённые игроки исключены из сравнения.';
+ const data=ps.map(p=>profileRows(p,matches));const rows=cmpMetrics.filter(([k,l,kind])=>kind==='common'||ps.some(p=>anaProfileType(p)===kind)).map(([key,label,kind])=>{const r={label,key,group:kind};ps.forEach((p,i)=>{r['p'+i]=kind==='common'||kind===anaProfileType(p)?statText(compareMetric(data[i],key),key==='avg_toi'?'toi_seconds':key):'—'});return r});
+ const cols=[['label','Показатель'],...ps.map((p,i)=>['p'+i,p.label])];anaTable('compareTable',cols,ps.length>=2?rows:[],{sort:false,group:{common:'Общие показатели',skater:'Полевые игроки',goalie:'Вратари'}});
+}
+function seasonStats(d,matches,p,key){const groups=new Map();for(const m of matches){if(!groups.has(m.season))groups.set(m.season,[]);groups.get(m.season).push(m)}
+ return [...groups].sort((a,b)=>b[0].localeCompare(a[0])).map(([season,ms])=>{const rows=profileRows(p,ms);const stats=metricAggregate(rows,key);const ret={season,loaded:ms.length,games:rows.length,known:stats.n,metric:stats.value,metricText:statText(stats,key),gaps:ms.slice(1).filter((m,i)=>m.stage===ms[i].stage&&!adjacent(ms[i],m)).length};
+ if(!p){ret.wins=rows.filter(r=>r.result==='Победа').length;ret.losses=rows.filter(r=>r.result==='Поражение').length;ret.goals=statText(sumMetric(rows,'goals'),'goals');ret.against=statText(sumMetric(rows,'opponent_goals'),'opponent_goals');ret.avgShots=averageMetric(rows,'shots').value;ret.avgAgainst=averageMetric(rows,'shots_against').value;ret.pp=metricAggregate(rows,'pp_pct').value}
+ else if(p.goalie){ret.saves=statText(sumMetric(rows,'saves'),'saves');ret.against=statText(sumMetric(rows,'goals_against'),'goals_against');ret.save=metricAggregate(rows,'save_pct').value;ret.gaa=compareMetric(rows,'gaa').value}
+ else{for(const k of ['goals','assists','points','shots'])ret[k]=statText(sumMetric(rows,k),k);ret.avgPoints=averageMetric(rows,'points').value;ret.avgShots=averageMetric(rows,'shots').value}
+ return ret});
+}
+function renderHistory(d,matches){const p=d.profiles.get($('historyPerson').value),key=$('historyMetric').value,rows=seasonStats(d,matches,p,key),graph=$('historyGraph');graph.replaceChildren();const max=Math.max(1,...rows.map(r=>Math.abs(r.metric||0)));
+ for(const r of rows){const line=document.createElement('div');line.className='history-bar';const track=document.createElement('div');track.className='history-track';if(finite(r.metric)){const bar=document.createElement('span');bar.className='history-fill';bar.style.width=Math.abs(r.metric)/max*100+'%';if(r.metric<0)bar.style.background='#c92539';track.append(bar)}const val=recordCell('span',r.metricText);val.className='history-value';line.append(recordCell('span',r.season),track,val);graph.append(line)}
+ const cols=[['season','Сезон'],['loaded','Матчей загружено'],['games','Матчей участия'],['known','Известных значений'],['metricText',anaLabel(key)+' · среднее / взв. %']];
+ if(!p)cols.push(['wins','Победы'],['losses','Поражения'],['goals','Игровые голы'],['against','Пропущено'],['avgShots','Броски за матч'],['avgAgainst','Броски соперника за матч'],['pp','Большинство, %']);
+ else if(p.goalie)cols.push(['saves','Сейвы'],['against','Пропущено'],['save','Отражено, %'],['gaa','Пропущено за 60 мин.']);
+ else cols.push(['goals','Голы'],['assists','Передачи'],['points','Очки'],['shots','Броски'],['avgPoints','Очки за матч'],['avgShots','Броски за матч']);
+ anaTable('historyTable',cols,rows,{format:(r,k)=>k==='pp'||k==='save'?recordFmt('save_pct',r[k]):fmt(k,r[k]),raw:(r,k)=>k==='metricText'?r.metric:r[k]});
+}
+// Local question templates. Explicitly reject unsupported/ambiguous inputs rather than invent answers.
+const queryExamples=['Минимум бросков ЦСКА в сезоне 2026/27','Самая длинная серия побед ЦСКА','Максимум очков Бучельников','Средний процент отражённых бросков Гамзин','Сколько матчей ЦСКА в сезоне 2026/27','Сумма голов ЦСКА в регулярном чемпионате'];
+function parseQuery(q,d,base={}){
+ const raw=q.trim().toLocaleLowerCase('ru').replace(/ё/g,'е'),n=normName(q),filter={...base};
+ if(!n)return {error:'Введите вопрос.'};
+ if(/(?:первом|втором|третьем|1 м|2 м|3 м) период|оверта[йи]м|буллит|по периодам|последни[хе] [0-9]+|вчера|сегодня|декабр|ноябр|октябр|сентябр|январ|феврал|март|апрел|май/.test(n))return {error:'Этот уточняющий параметр пока не распознаётся. Используйте фильтры дат или вкладки «Периоды» и «Рекорды».'};
+ const seasons=[...raw.matchAll(/\b(20\d{2})\s*[-/–]\s*(20\d{2}|\d{2})\b/g)].map(m=>m[1]+'/'+m[2].slice(-2));
+ if(new Set(seasons).size>1)return {error:'Для сравнения нескольких сезонов откройте «История сезонов».'};
+ if(!seasons.length&&/прошл|текущ|этот сезон|нынешн/.test(n))return {error:'Укажите сезон явно, например 2026/27.'};
+ if(seasons.length){filter.season=seasons[0];if(!d.team.some(m=>m.season===filter.season))return {error:'Сезон '+filter.season+' пока не загружен.'}}
+ if(/плей[ -]?офф/.test(raw))filter.stage='playoff';else if(/регуляр/.test(n))filter.stage='regular';
+ if(/(?:^| )дома(?: |$)|домашн/.test(n))filter.venue='Дома';else if(/в гостях|выездн/.test(n))filter.venue='В гостях';
+ const opponents=[...new Set(d.team.map(r=>r.opponent))].filter(o=>normName(o).length>2&&(' '+n+' ').includes(' '+normName(o)+' '));
+ if(opponents.length===1)filter.opponent=opponents[0];else if(opponents.length>1)return {error:'Уточните одного соперника с помощью фильтра.'};
+ // Surname or full name must be explicitly present. Avoid guessing Russian inflections or homonyms.
+ let people=[...d.profiles.values()].filter(p=>{const full=normName(p.name),surname=full.split(' ')[0];return (' '+n+' ').includes(' '+full+' ')||(surname.length>=4&&(' '+n+' ').includes(' '+surname+' '))});
+ const full=people.filter(p=>(' '+n+' ').includes(' '+normName(p.name)+' '));if(full.length)people=full;
+ if(people.length>1)return {error:'Найдено несколько хоккеистов. Укажите полное имя или откройте «Сравнение игроков».'};
+ const p=people[0]||null;
+ const teamExplicit=/цска|команд/.test(n);
+ if(!p&&!teamExplicit)return {error:'Укажите ЦСКА или фамилию хоккеиста в именительном падеже.'};
+ if(/сравн|график|динамик|прогноз|почему|вероятност/.test(n))return {error:'Этот тип вопроса не поддерживается локальным поиском. Используйте вкладки «Сравнение игроков», «Графики» или «История сезонов».'};
+ if(/серия|сери[юйи]|подряд/.test(n)){
+  let s=null;
+  if(p?.goalie){if(/без пропущ/.test(n))s='goalieZero';else if(/90/.test(n))s='goalie90'}
+  else if(p){if(/очк/.test(n))s='playerPoints';else if(/передач/.test(n))s='playerAssists';else if(/гол/.test(n))s='playerGoals';else if(/броск/.test(n))s='playerShots'}
+  else{if(/побед/.test(n))s='wins';else if(/поражен|проигрыш/.test(n))s='losses';else if(/без пропущ|сух/.test(n))s='shutouts';else if(/без гол/.test(n))s='noGoals';else if(/гол/.test(n))s='scoring'}
+  if(!s)return {error:'Уточните тип серии (победы, поражения, голы, передачи, очки и т. п.).'};
+  if(filter.opponent||filter.venue||filter.result)return {error:'Для непрерывной серии уберите фильтры соперника, площадки и результата.'};
+  return {op:'series',series:s,p,filter};
+ }
+ const op=/миним|меньше всего|антирекорд/.test(n)?'min':/максим|больше всего|рекорд/.test(n)?'max':/средн/.test(n)?'avg':/сумм|всего|сколько|количество/.test(n)?'sum':null;
+ if(!op)return {error:'Укажите минимум, максимум, среднее, сумму, количество или серию.'};
+ if(op==='sum'&&/побед|выиграл|поражен|проиграл/.test(n)){if(p)return {error:'Локальный поиск не определяет личные победы хоккеиста. Для матчей с участием игрока выберите фильтр результата команды.'};filter.result=/поражен|проиграл/.test(n)?'Поражение':'Победа';return {op:'count',p,filter,countLabel:filter.result==='Победа'?'Побед ЦСКА':'Поражений ЦСКА'}}
+ if(/сколько матч|количество матч|матчей сыгра|всего матч/.test(n))return {op:'count',p,filter};
+ let key=null;
+ if(/процент.*отраж|отраж.*броск|сейв.*процент/.test(n))key='save_pct';
+ else if(/сейв/.test(n))key='saves';else if(/реализац/.test(n))key='goal_conversion';else if(/процент.*большинств/.test(n))key='pp_pct';
+ else if(/пропущ.*гол|пропущ.*шайб/.test(n))key=p?'goals_against':'opponent_goals';
+ else if(/броск.*соперник|броск.*по воротам цска|по его воротам/.test(n))key='shots_against';
+ else if(/блокир/.test(n))key='blocks';else if(/броск/.test(n))key='shots';else if(/очк/.test(n))key='points';else if(/передач/.test(n))key='assists';else if(/гол|шайб/.test(n))key='goals';else if(/врем.*льд/.test(n))key='toi_seconds';else if(/силов/.test(n))key='hits';else if(/блокир/.test(n))key='blocks';else if(/штраф/.test(n))key='penalty_minutes';
+ if(!key||!anaProfileMetric[anaProfileType(p)].includes(key))return {error:'Показатель не распознан или неприменим к выбранному амплуа.'};
+ if(op==='sum'&&recordPercent.has(key))return {error:'Проценты нельзя суммировать. Спросите среднее, минимум или максимум.'};
+ return {op,key,p,filter};
+}
+function runQuery(q,d,base={}){
+ const plan=parseQuery(q,d,base);if(plan.error)return plan;const {op,key,p,filter}=plan,ms=anaMatches(d,filter),rows=profileRows(p,ms);
+ if(op==='series'){const a=calcSeries(ms,seriesDefs[plan.series],p);return {...plan,matches:ms,rows:a.bestRuns.flat(),value:a.games?a.best:null,label:seriesDefs[plan.series].label,known:rows.filter(r=>seriesDefs[plan.series].check(r)!==null).length,total:ms.length,seriesResult:a}}
+ if(op==='count')return {...plan,matches:ms,rows,value:rows.length,label:plan.countLabel||'Матчей с участием',known:rows.length,total:ms.length};
+ if(op==='min'||op==='max'){const a=calculateRecord(rows,key);return {...plan,matches:ms,rows:a[op],value:op==='min'?a.lo:a.hi,label:(op==='min'?'Минимум: ':'Максимум: ')+anaLabel(key),known:a.count,total:rows.length}}
+ const a=metricAggregate(rows,key,op==='avg');return {...plan,matches:ms,rows:rows.filter(r=>finite(r[key])),value:a.value,label:(op==='avg'?'Среднее / взвешенный %: ':'Сумма: ')+anaLabel(key),known:a.n,total:a.total};
+}
+function renderQuery(d){
+ $('queryCards').replaceChildren();$('queryTable').replaceChildren();if(!queryActive){$('queryFeedback').textContent='Выберите пример или задайте свой вопрос.';return}
+ const a=runQuery(queryActive,d,anaFilters());if(a.error){$('queryFeedback').textContent=a.error;return}
+ $('queryFeedback').textContent=(a.p?a.p.label:'Команда ЦСКА')+' · '+(a.filter.season||'все загруженные сезоны')+' · '+(a.filter.stage?fmt('stage',a.filter.stage):'все этапы')+' · '+(a.filter.opponent||'все соперники')+' · '+(a.filter.venue||'все площадки')+(a.filter.result?' · '+a.filter.result:'')+(a.filter.from?' · с '+fmt('match_date',a.filter.from):'')+(a.filter.to?' · по '+fmt('match_date',a.filter.to):'')+' · известные данные '+a.known+' из '+a.total+'. Ответ относится только к базе, не ко всей истории КХЛ.';
+ anaCards('queryCards',[[recordFmt(a.key||'',a.value),a.label],[a.matches.length,'Матчей в выборке']]);
+ const cols=[['match_date','Дата'],['season','Сезон'],['opponent','Соперник'],['scoreline','Счёт ЦСКА']];if(a.key)cols.push([a.key,anaLabel(a.key)]);cols.push(['source_file','Протокол']);
+ anaTable('queryTable',cols,a.rows,{format:(r,k)=>k===a.key?recordFmt(k,r[k]):fmt(k,r[k])});
+}
+function renderAnalytics(){
+ if(!anaMode)return;anaExportData=null;
+ const d=anaData(),series=anaMode==='series',f=anaFilters(series),matches=anaMatches(d,f);
+ $('anaTitle').textContent=anaTabs[anaMode];for(const [key,id] of Object.entries({series:'anaSeries',charts:'anaCharts',compare:'anaCompare',history:'anaHistory',query:'anaSearch'}))$(id).hidden=anaMode!==key;
+ for(const id of ['anaOppWrap','anaVenueWrap','anaResultWrap'])$(id).hidden=series;
+ $('anaCoverage').textContent='Загружено в базу: '+d.team.length+' матчей · в выборке: '+matches.length+(matches.length?' · '+fmt('match_date',matches[0].match_date)+' — '+fmt('match_date',matches.at(-1).match_date):'')+'. Полнота исторических данных не подтверждена.';
+ if(series)renderSeries(d,matches);
+ if(anaMode==='charts')renderCharts(d,matches);
+ if(anaMode==='compare')renderCompare(d,matches);
+ if(anaMode==='history')renderHistory(d,matches);
+ if(anaMode==='query')renderQuery(d);
+ $('anaExport').disabled=!anaExportData;
+}
+function initAnalytics(){
+ anaOptions('seriesMetric',Object.entries(seriesDefs).map(([k,v])=>[k,v.label]),'wins');
+ for(const id of ['anaSeason','anaStage','anaOpp','anaVenue','anaResult','anaFrom','anaTo'])$(id).addEventListener('input',()=>{anaSort=null;seriesPicked=null;renderAnalytics()});
+ $('anaReset').onclick=()=>{for(const id of ['anaSeason','anaStage','anaOpp','anaVenue','anaResult','anaFrom','anaTo'])$(id).value='';anaSort=null;seriesPicked=null;renderAnalytics()};
+ $('seriesMetric').onchange=()=>{setupSeriesPerson();seriesPicked=null;anaSort=null;renderAnalytics()};$('seriesPerson').onchange=()=>{seriesPicked=null;renderAnalytics()};
+ $('chartPerson').onchange=()=>{setupChartMetrics();anaSort=null;renderAnalytics()};for(const id of ['chartMetric','chartStyle'])$(id).onchange=()=>{anaSort=null;renderAnalytics()};
+ $('historyPerson').onchange=()=>{setupHistoryMetrics();anaSort=null;renderAnalytics()};$('historyMetric').onchange=()=>{anaSort=null;renderAnalytics()};
+ $('compareSearch').addEventListener('input',setupComparePick);$('compareAdd').onclick=()=>{const id=$('comparePick').value;if(id&&!compareIds.includes(id)&&compareIds.length<6){compareIds.push(id);$('compareSearch').value='';setupComparePick();renderAnalytics()}};
+ $('compareClear').onclick=()=>{compareIds=[];setupComparePick();renderAnalytics()};
+ $('queryForm').addEventListener('submit',e=>{e.preventDefault();queryActive=$('queryText').value;anaSort=null;renderAnalytics()});
+ for(const q of queryExamples){const b=recordCell('button',q);b.onclick=()=>{$('queryText').value=q;queryActive=q;anaSort=null;renderAnalytics()};$('queryExamples').append(b)}
+ $('anaExport').onclick=anaExport;
+}
+function clearAnalytics(){anaMode='';anaCache=null;anaExportData=null;compareIds=[];queryActive='';seriesPicked=null;anaSort=null;for(const id of ['seriesCards','seriesTable','seriesDetail','chartCards','chartTable','compareChosen','compareTable','historyGraph','historyTable','queryCards','queryTable'])$(id).replaceChildren();$('queryText').value='';$('analyticsPanel').hidden=true;const c=$('chartCanvas');c.width=c.width}
+
+initRecordUI();initAnalytics();
 window.cskaApp={ready:()=>!!token&&dataReady, existing:()=>db.matches||[],readMatches:()=>readAll('matches'),format:fmt,names, reload:load,save:payload=>req('/rest/v1/rpc/cska_import_match',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({payload})})};
 </script><script type="module" src="./import-ui.mjs"></script></body></html>
