@@ -20,6 +20,26 @@ export function groupRows(items){
  }
  return rows.map(r=>r.sort((a,b)=>a.x-b.x));
 }
+const rosterHeader=r=>r.some(w=>w.s==='Штр')&&r.some(w=>w.s==='Вбр%');
+// A printed roster can span a second page; repeated headers are not players.
+function mergeRosterPages(first,continuation){
+ const headIndexes=rows=>rows.map((r,i)=>rosterHeader(r)?i:-1).filter(i=>i>=0);
+ const h1=headIndexes(first),h2=headIndexes(continuation);
+ ensure(h1.length>=1&&h1.length<=2&&h2.length>=1&&h2.length<=2,'Не удалось определить продолжение таблицы игроков');
+ ensure(continuation.some(r=>txt(r)==='СТАТИСТИКА ИГРОКОВ'),'На дополнительной странице нет таблицы игроков');
+ const all=[...first,...continuation];
+ const h=headIndexes(all);
+ if(h.length===2)return all;
+ ensure(h.length===3&&h1.length===2&&h2.length===1,'Неизвестная разбивка таблиц игроков на страницы');
+ const previous=h1.at(-1), repeated=h2[0];
+ // Continuation is accepted only when the two-level heading is the same,
+ // including horizontal positions used for decoding individual cells.
+ const same=(a,b)=>a&&b&&a.length===b.length&&a.every((w,i)=>w.s===b[i].s&&Math.abs(center(w)-center(b[i]))<1.0);
+ ensure(same(first[previous],continuation[repeated])&&same(first[previous+1],continuation[repeated+1]),'Повторный заголовок состава не совпадает');
+ ensure(!first.slice(previous+2).some(r=>txt(r).startsWith('ВСЕГО')),'Продолжение после уже законченной таблицы игроков');
+ ensure(continuation.slice(repeated+2).some(r=>txt(r).startsWith('ВСЕГО')),'Не найден итог продолженной таблицы игроков');
+ return [...first,...continuation.slice(0,repeated),...continuation.slice(repeated+2)];
+}
 function parseRoster(rows,teams,legacy){
  const out=[];const headers=rows.map((r,i)=>r.some(w=>w.s==='Штр')&&r.some(w=>w.s==='Вбр%')?i:-1).filter(i=>i>=0);
  ensure(headers.length===2,'Не найдены две таблицы игроков');
@@ -65,12 +85,19 @@ export async function readPDF(file,pdfjs){
  const data=new Uint8Array(await file.arrayBuffer());
  const job=pdfjs.getDocument({data,isEvalSupported:false,enableXfa:false,disableFontFace:true});
  try{
-  const d=await job.promise;ensure(d.numPages===2,'Ожидался двухстраничный статистический отчёт; найдено страниц: '+d.numPages);
-  const rows=[];for(let i=1;i<=2;i++){const p=await d.getPage(i);rows.push(groupRows((await p.getTextContent()).items));}
+  const d=await job.promise;ensure(d.numPages===2||d.numPages===3,'Поддерживаются 2- и 3-страничные статистические отчёты; найдено страниц: '+d.numPages);
+  const rows=[];for(let i=1;i<=d.numPages;i++){const p=await d.getPage(i);rows.push(groupRows((await p.getTextContent()).items));}
   return rows;
  }finally{await job.destroy()}
 }
-export function parseRows([a,b],filename,stage){
+export function parseRows(pages,filename,stage){
+ ensure(Array.isArray(pages)&&[2,3].includes(pages.length),'Неизвестное число страниц протокола');
+ let [a,b]=pages;
+ if(pages.length===3){
+  const [first,continuation,last]=pages;
+  ensure(txt(last[0]||[])==='ГОЛЫ'&&!first.some(r=>txt(r)==='ГОЛЫ')&&!continuation.some(r=>txt(r)==='ГОЛЫ'),'Неизвестная разбивка трёхстраничного протокола');
+  a=mergeRosterPages(first,continuation);b=last;
+ }
  ensure(['regular','playoff'].includes(stage),'Выберите этап чемпионата');
  const header=txt(a.flat()).match(new RegExp('(\\d{1,2}) ('+MONTHS.join('|')+') (\\d{4}) г\\.'));
  ensure(header,'Не найдена дата матча');
@@ -103,6 +130,7 @@ export function parseRows([a,b],filename,stage){
  ensure(pr.length===n,'Не совпадают строки статистики по периодам');
  const payload={match:{match_id:season+':'+stage+':'+game_number,season,stage,game_number,match_date:date,mode,source_file:filename,source_url:null,raw_goals:rowtext(segment(b,'ГОЛЫ','УДАЛЕНИЯ')),raw_penalties:rowtext(segment(b,'УДАЛЕНИЯ','ПЕРИОДЫ'))},teams:[],periods:[],players,goalies:[],goalie_periods:[]};
  const warnings=[];
+ if(pages.length===3)warnings.push('Трёхстраничный отчёт: продолжение таблицы игроков прочитано.');
  if(legacy)warnings.push('Исторический формат: отсутствующие расширенные показатели оставлены пустыми; проверьте по оригиналу.');
  if(ppt.some(p=>!p[3]))warnings.push('Время большинства в отчёте отсутствует.');
  teams.forEach((team,j)=>{
