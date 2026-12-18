@@ -1,4 +1,4 @@
-import {readPDF,parseRows,duplicateState,validatePayload} from './import-parser.mjs';
+import {readPDF,parseRows,duplicateState,validatePayload,faceoffPreview} from './import-parser.mjs?v=082';
 const $=id=>document.getElementById(id);
 const app=window.cskaApp;
 let entries=[],busy=false,epoch=0,activeRun=0,libPromise=null;
@@ -32,8 +32,9 @@ function detail(p){
  const d=el('details');d.append(el('summary','Проверить все показатели'));
  d.addEventListener('toggle',()=>{if(!d.open||d.children.length>1)return;
   for(const [label,rows,first] of [['Команды',p.teams,['team','home','score','goals','shots']],['Периоды',p.periods,['team','period','goals','shots']],['Игроки',p.players,['team','number','name','position']],['Вратари',p.goalies,['team','number','name','toi_seconds']],['Вратари по периодам',p.goalie_periods,['team','number','period']]]){
-   const keys=[...new Set([...first,...rows.flatMap(r=>Object.keys(r))])];
-   d.append(el('h3',label),createTable(keys.map(k=>[k,app.names[k]||({home:'Дома'}[k])||k]),rows));
+   const display=rows.map(r=>Object.hasOwn(r,'faceoffs')?faceoffPreview(r):r);
+   const keys=[...new Set([...first,...display.flatMap(r=>Object.keys(r))])];
+   d.append(el('h3',label),createTable(keys.map(k=>[k,app.names[k]||({home:'Дома',faceoff_pct_reported:'Исходный % вбрасываний',faceoff_pct_anomaly:'Расхождение %'}[k])||k]),display));
   }
   for(const [label,raw] of [['Голы (исходный текст)',p.match.raw_goals],['Удаления (исходный текст)',p.match.raw_penalties]]){
    const rawD=el('details');rawD.append(el('summary',label),el('pre',raw,'import-raw'));d.append(rawD);
@@ -86,7 +87,7 @@ $('importAnalyze').onclick=async()=>{
    if(run!==epoch||!app.ready())break;
    entries.push(entry);
   }
-  if(run===epoch){duplicateCheck(app.existing());message('Предпросмотр готов. Сверьте дату, этап, счёт и броски. До нажатия «Сохранить» база не изменяется.')}
+  if(run===epoch){duplicateCheck(app.existing());message('Предпросмотр готов. Сверьте дату, этап, счёт и броски. Проценты вбрасываний рассчитаны по количеству; исходные значения будут сохранены отдельно. До нажатия «Сохранить» база не изменяется.')}
  }catch(e){if(run===epoch)message('Не удалось запустить обработчик PDF: '+e.message,true)}
  finally{if(activeRun===run){activeRun=0;busy=false;if(app.ready())duplicateCheck(app.existing());render()}}
 };
@@ -94,6 +95,7 @@ $('importSave').onclick=async()=>{
  if(busy||!app.ready())return;
  const selected=entries.filter(e=>e.selected&&['ready','server_error'].includes(e.state));
  if(!selected.length)return;
+ if(app.faceoffMigrationReady&&!app.faceoffMigrationReady()){message('Сначала выполните обновление SQL для процентов вбрасываний и обновите данные.',true);return}
  if(!window.confirm('Сохранить выбранные матчи ('+selected.length+')? Существующие записи не будут перезаписаны.'))return;
  const run=++epoch;activeRun=run;busy=true;render();let inserted=0,errors=0,dupes=0,stopped=false;
  try{

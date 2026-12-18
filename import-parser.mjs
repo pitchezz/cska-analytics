@@ -90,7 +90,28 @@ export async function readPDF(file,pdfjs){
   return rows;
  }finally{await job.destroy()}
 }
-export function parseRows(pages,filename,stage){
+// The server stores the input percentage as faceoff_pct_reported on INSERT.
+// Preview derives the exact same normalized percentage without modifying the RPC payload.
+export function faceoffPreview(row){
+ const w=row.faceoffs_won,t=row.faceoffs,raw=row.faceoff_pct??null;
+ const valid=Number.isInteger(w)&&Number.isInteger(t)&&t>0&&w>=0&&w<=t;
+ const pct=valid?Math.floor((10000*w+t/2)/t)/100:null;
+ const anomaly=raw!==null&&(raw<0||raw>100||(valid&&Math.abs(raw-100*w/t)>0.500000001));
+ return {...row,faceoff_pct:pct,faceoff_pct_reported:raw,faceoff_pct_anomaly:anomaly};
+}
+export function faceoffWarnings(payload){
+ const list=[];
+ for(const [kind,rows] of [['Матч',payload.teams],['Период',payload.periods],['Игрок',payload.players]]){
+  for(const row of rows){
+   const p=faceoffPreview(row);
+   if(!p.faceoff_pct_anomaly)continue;
+   const label=kind==='Период'?(row.period===4?'ОТ (все овертаймы)':row.period+' период'):kind==='Игрок'?row.name:'Итого';
+   list.push('Вбрасывания · '+row.team+' · '+label+': исходный '+p.faceoff_pct_reported+'%, расчёт '+(p.faceoff_pct===null?'не определён':p.faceoff_pct.toFixed(2)+'%')+' ('+row.faceoffs_won+'/'+row.faceoffs+').');
+  }
+ }
+ return list;
+}
+export function parseRows(pages,filename,stage,{requireCska=true}={}){
  ensure(Array.isArray(pages)&&[2,3].includes(pages.length),'Неизвестное число страниц протокола');
  let [a,b]=pages;
  if(pages.length===3){
@@ -112,7 +133,8 @@ export function parseRows(pages,filename,stage){
  // Teams separated by the half-page gap, not by spaces within a team name.
  const nameRow=shot[0], split=nameRow.reduce((best,w,i)=>i>0&&w.x-(nameRow[i-1].x+nameRow[i-1].width)>best.gap?{i,gap:w.x-(nameRow[i-1].x+nameRow[i-1].width)}:best,{i:0,gap:0}).i;
  const teams=[txt(nameRow.slice(0,split)),txt(nameRow.slice(split))];
- ensure(teams.filter(t=>t==='ЦСКА').length===1&&teams.every(Boolean),'В протоколе должна быть ровно одна команда ЦСКА');
+ ensure(teams.every(Boolean)&&teams[0]!==teams[1],'Не удалось прочитать две разные команды');
+ if(requireCska)ensure(teams.filter(t=>t==='ЦСКА').length===1,'В протоколе должна быть ровно одна команда ЦСКА');
  const sp=pairs(rowtext(shot.slice(1))), n=(sp.length-2)/2;
  ensure(Number.isInteger(n)&&n>=3&&n<=4,'Неизвестный формат периодов (поддерживаются 3 или 4)');
  const fo=pairs(rowtext(segment(a,'ВБРАСЫВАНИЯ (','СТАТИСТИКА ИГРОКОВ')),true);
@@ -161,6 +183,7 @@ export function parseRows(pages,filename,stage){
   }
  });
  validatePayload(payload);
+ warnings.push(...faceoffWarnings(payload));
  return {payload,warnings};
 }
 export function validatePayload(p){
